@@ -43,7 +43,36 @@
   }
   ```
 
-### 5. `ReentrantLock`
+### 5. `interrupt()`
+- **Purpose**: Signals a thread to stop execution, but it does not forcefully terminate it.
+- **Use Case**: Stopping a thread gracefully when it is sleeping, waiting, or in a long-running loop.
+- **Example:**
+  ```java
+  class Worker extends Thread {
+      public void run() {
+          while (!Thread.currentThread().isInterrupted()) {
+              try {
+                  System.out.println("Working...");
+                  Thread.sleep(1000);
+              } catch (InterruptedException e) {
+                  System.out.println("Interrupted! Stopping thread.");
+                  break;
+              }
+          }
+      }
+  }
+  
+  public class InterruptExample {
+      public static void main(String[] args) throws InterruptedException {
+          Worker worker = new Worker();
+          worker.start();
+          Thread.sleep(3000);
+          worker.interrupt(); // Request the thread to stop
+      }
+  }
+  ```
+
+### 6. `ReentrantLock`
 - **Purpose**: Alternative to `synchronized`, provides more flexibility like **tryLock()**, **lockInterruptibly()**.
 - **Example:**
   ```java
@@ -56,7 +85,7 @@
   }
   ```
 
-### 6. `Condition`
+### 7. `Condition`
 - **Purpose**: Used with `ReentrantLock` for more advanced wait/notify mechanisms.
 - **Example:**
   ```java
