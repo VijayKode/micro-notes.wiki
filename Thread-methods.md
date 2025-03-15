@@ -102,3 +102,7 @@
   }
   ```
 
+###Thread.Yield():
+
+it hints the schedular to allow other thread to get chance. it does not hold any locks.
+
