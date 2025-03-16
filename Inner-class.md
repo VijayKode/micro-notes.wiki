@@ -97,6 +97,7 @@ public class Main {
 
 - Defined **within a method**.
 - Cannot have **static** members.
+- Cannot have custom constructors.
 - Can **only use final or effectively final local variables** from the enclosing method.
 
 ### 4.1 Example
@@ -127,6 +128,8 @@ Anonymous inner classes are **defined inline** and used for:
 
 1. **Subclassing a class**
 2. **Implementing an interface**
+3. **They don't have constructors because they don't have class name**
+4. **They cant have static members, because they don't have class name**
 
 ### 5.1 Example as a Subclass
 
